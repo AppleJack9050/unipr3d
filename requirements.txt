@@ -1,0 +1,23 @@
+# Deps for UniPR-3D *global-descriptor* extraction + Facility Location selection (forward-only).
+#
+# The base conda env (torch 2.11+cu128 -- required for an RTX 5090 / Blackwell sm_120 GPU; the
+# repo DOCKERFILE's torch 2.5.1+cu121 will NOT run on a 5090) already satisfies torch/torchvision/
+# huggingface_hub/Pillow/numpy/tqdm/einops. The ONLY extra needed is `loralib`.
+#
+# NOT needed for forward-only feature extraction (only the UniPR-3D training/eval harness uses
+# them, via the VPRModel Lightning wrapper which we bypass): faiss, pytorch-metric-learning,
+# pytorch-lightning, xformers. The vendored vggt attention uses torch SDPA, so xformers is absent
+# by design.
+#
+# Also required (not pip-installable): clone the model repo so vggt/ is importable --
+#   git clone https://github.com/dtc111111/UniPR-3D.git UniPR-3D
+# The single-frame checkpoint (single_model.ckpt, ~3.7 GB) auto-downloads from HF dtc111/UniPR-3D
+# on first run, or fetch it manually into ./models/.
+torch
+torchvision
+huggingface_hub
+loralib
+einops
+Pillow
+numpy
+tqdm

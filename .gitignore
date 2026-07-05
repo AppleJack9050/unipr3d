@@ -1,0 +1,12 @@
+# Model parameters / checkpoints (too large for GitHub)
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+models/
+models/.cache/
+
+# Python
+__pycache__/
+*.py[cod]
